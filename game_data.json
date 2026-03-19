@@ -1,0 +1,528 @@
+{
+    "players": {
+        "3ac7d7ec-f66d-49c2-a5b4-9361749778d2": {
+            "name": "diego",
+            "location": "tavern",
+            "hp": 55,
+            "max_hp": 100,
+            "hunger": 58,
+            "thirst": 52,
+            "inventory": [
+                "piedra",
+                "piel_lobo",
+                "piel_lobo",
+                "jarra_vacia",
+                "hueso",
+                "hueso",
+                "hueso"
+            ],
+            "equipment": {
+                "weapon": "palo",
+                "armor": null
+            },
+            "gold": 100,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T17:27:17.655663"
+        },
+        "16eb8429-7b14-4ef6-8b74-7183fd2355dd": {
+            "name": "Mia",
+            "location": "tavern",
+            "hp": 81,
+            "max_hp": 100,
+            "hunger": 89,
+            "thirst": 61,
+            "inventory": [
+                "carne_cruda",
+                "flores",
+                "hueso"
+            ],
+            "equipment": {
+                "weapon": "palo",
+                "armor": null
+            },
+            "gold": 40,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T17:28:45.767150"
+        },
+        "f2ac2811-47a9-4996-88fd-5d322d7d07e5": {
+            "name": "diego",
+            "location": "plaza",
+            "hp": 100,
+            "max_hp": 100,
+            "hunger": 100,
+            "thirst": 100,
+            "inventory": [],
+            "equipment": {
+                "weapon": null,
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T18:22:55.134368"
+        },
+        "a5266e27-72b6-4050-bacf-6f8e78fdfd8c": {
+            "name": "diego",
+            "location": "plaza",
+            "hp": 100,
+            "max_hp": 100,
+            "hunger": 100,
+            "thirst": 100,
+            "inventory": [],
+            "equipment": {
+                "weapon": null,
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T18:25:26.114956"
+        },
+        "5196b2ae-f11a-46f9-b9a7-59a783e28d5d": {
+            "name": "Aventurero",
+            "location": "plaza",
+            "hp": 100,
+            "max_hp": 100,
+            "hunger": 100,
+            "thirst": 100,
+            "inventory": [],
+            "equipment": {
+                "weapon": null,
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T18:32:59.269996"
+        },
+        "62bba507-19bc-4665-a85c-11622c4c57a9": {
+            "name": "Mia",
+            "location": "tavern",
+            "hp": 100,
+            "max_hp": 100,
+            "hunger": 100,
+            "thirst": 100,
+            "inventory": [],
+            "equipment": {
+                "weapon": null,
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-18T20:35:35.642016"
+        }
+    },
+    "world": {
+        "plaza": {
+            "name": "Plaza Central",
+            "description": "Est\u00e1s en la plaza central del pueblo. Hay una fuente seca en el centro. Caminos llevan al norte (taberna), sur (mercado), este (bosque) y oeste (cementerio).",
+            "exits": {
+                "north": "tavern",
+                "south": "market",
+                "east": "forest_entrance",
+                "west": "graveyard"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": []
+        },
+        "tavern": {
+            "name": "Taberna del Drag\u00f3n",
+            "description": "Una taberna acogedora con fuego crepitante. El tabernero te mira con curiosidad. Un bardo viajero toca su la\u00fad en la esquina. Hay un camino al sur hacia la plaza.",
+            "exits": {
+                "south": "plaza"
+            },
+            "items": [
+                "flores",
+                "flores"
+            ],
+            "npcs": [
+                "tabernero",
+                "bardo_viajero"
+            ],
+            "enemies": []
+        },
+        "market": {
+            "name": "Mercado del Pueblo",
+            "description": "Un mercado bullicioso con puestos de venta. Puedes comprar y vender items aqu\u00ed. Camino al norte lleva a la plaza.",
+            "exits": {
+                "north": "plaza"
+            },
+            "items": [],
+            "npcs": [
+                "mercader"
+            ],
+            "enemies": []
+        },
+        "forest_entrance": {
+            "name": "Entrada del Bosque",
+            "description": "El camino entra en un bosque frondoso. Se escuchan sonidos extra\u00f1os. Puedes ir al oeste (plaza), norte (bosque_profundo) o este (rio).",
+            "exits": {
+                "west": "plaza",
+                "north": "deep_forest",
+                "east": "river"
+            },
+            "items": [
+                "palo",
+                "piedra"
+            ],
+            "npcs": [],
+            "enemies": []
+        },
+        "deep_forest": {
+            "name": "Bosque Profundo",
+            "description": "El bosque se vuelve denso y oscuro. Los \u00e1rboles bloquean la luz. Hay bayas silvestres. Peligro: lobos.",
+            "exits": {
+                "south": "forest_entrance",
+                "north": "forest_clearing"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": [],
+            "enemy_respawn": [
+                "lobo"
+            ],
+            "danger_level": 2,
+            "enemies_with_hp": {}
+        },
+        "forest_clearing": {
+            "name": "Claro del Bosque",
+            "description": "Un claro tranquilo en medio del bosque. Hay flores silvestres y un arroyo peque\u00f1o. Muy pac\u00edfico.",
+            "exits": {
+                "south": "deep_forest"
+            },
+            "items": [
+                "flores",
+                "hierbas"
+            ],
+            "npcs": [],
+            "enemies": [],
+            "danger_level": 0,
+            "respawn": [
+                "flores",
+                "hierbas"
+            ]
+        },
+        "river": {
+            "name": "Orilla del R\u00edo",
+            "description": "Un r\u00edo cristalino fluye suavemente. El agua es potable. Puedes pescar aqu\u00ed.",
+            "exits": {
+                "west": "forest_entrance"
+            },
+            "items": [
+                "agua"
+            ],
+            "npcs": [],
+            "enemies": [],
+            "danger_level": 0
+        },
+        "graveyard": {
+            "name": "Cementerio Antiguo",
+            "description": "Tumbas viejas y l\u00e1pidas rotas. Una niebla extra\u00f1a cubre el suelo. Muy peligroso de noche.",
+            "exits": {
+                "east": "plaza",
+                "north": "crypt"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": [],
+            "enemy_respawn": [
+                "esqueleto"
+            ],
+            "danger_level": 3,
+            "enemies_with_hp": {}
+        },
+        "crypt": {
+            "name": "Cripta Oscura",
+            "description": "Una cripta de piedra con escaleras que bajan a la oscuridad. Hay un extra\u00f1o resplandor abajo.",
+            "exits": {
+                "south": "graveyard"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": [],
+            "enemy_respawn": [
+                "esqueleto",
+                "esqueleto"
+            ],
+            "danger_level": 4,
+            "enemies_with_hp": {}
+        }
+    },
+    "global_messages": [
+        {
+            "timestamp": "2026-03-17T18:22:55.134383",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T18:25:26.114983",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T18:32:59.270018",
+            "message": "\u2728 Aventurero ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T18:40:55.559640",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-17T18:50:13.387523",
+            "message": "\ud83d\udeb6 diego se ha movido de Taberna del Drag\u00f3n a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T18:50:25.121343",
+            "message": "\ud83d\udce6 diego ha recogido Hierbas medicinales."
+        },
+        {
+            "timestamp": "2026-03-17T18:52:01.375086",
+            "message": "\ud83d\udcac Mia: \ud83d\udc8b *mia se sonroja levemente y recibe el besito con una sonrisa tierna* \u00a1que te vaya bien, mi amor! te espero aqu\u00ed... \ud83d\udc96"
+        },
+        {
+            "timestamp": "2026-03-17T18:52:27.376048",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T18:52:31.888507",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T18:53:34.355865",
+            "message": "\ud83d\udce6 diego ha recogido Bayas silvestres."
+        },
+        {
+            "timestamp": "2026-03-17T18:53:35.380456",
+            "message": "\ud83d\udce6 diego ha recogido Palo de madera."
+        },
+        {
+            "timestamp": "2026-03-17T18:53:35.963461",
+            "message": "\ud83d\udce6 diego ha recogido Piel de lobo."
+        },
+        {
+            "timestamp": "2026-03-17T18:53:36.620201",
+            "message": "\ud83d\udce6 diego ha recogido Carne cruda."
+        },
+        {
+            "timestamp": "2026-03-17T18:53:58.768672",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Claro del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T18:54:07.780580",
+            "message": "\ud83d\udce6 diego ha recogido Hierbas medicinales."
+        },
+        {
+            "timestamp": "2026-03-17T18:54:08.676183",
+            "message": "\ud83d\udce6 diego ha recogido Flores silvestres."
+        },
+        {
+            "timestamp": "2026-03-17T18:54:27.099340",
+            "message": "\ud83d\udeb6 diego se ha movido de Claro del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T18:54:37.097504",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T18:54:42.242109",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T19:02:20.857027",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T19:02:40.152617",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Orilla del R\u00edo."
+        },
+        {
+            "timestamp": "2026-03-17T19:02:46.995026",
+            "message": "\ud83d\udca7 diego ha bebido agua del r\u00edo."
+        },
+        {
+            "timestamp": "2026-03-17T19:02:50.624826",
+            "message": "\ud83d\udca7 diego ha bebido agua del r\u00edo."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:02.177081",
+            "message": "\ud83d\udeb6 diego se ha movido de Orilla del R\u00edo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:06.744811",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:11.636366",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Claro del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:19.770295",
+            "message": "\ud83d\udce6 diego ha recogido Hierbas medicinales."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:40.444823",
+            "message": "\ud83d\udce6 diego ha recogido Hierbas medicinales."
+        },
+        {
+            "timestamp": "2026-03-17T19:03:42.469441",
+            "message": "\ud83d\udce6 diego ha recogido Flores silvestres."
+        },
+        {
+            "timestamp": "2026-03-17T19:04:45.801967",
+            "message": "\ud83d\udeb6 diego se ha movido de Claro del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T19:04:55.890437",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T19:05:00.947101",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T19:14:12.072677",
+            "message": "\ud83d\udeb6 Mia se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-17T19:14:12.087552",
+            "message": "\ud83d\udcac Mia: \u00a1qu\u00e9 rico! un lugar tranquilo con fuego crepitante... perfecto para descansar despu\u00e9s de nuestra aventura. \ud83c\udf7a\ud83d\udd25"
+        },
+        {
+            "timestamp": "2026-03-17T19:15:28.839410",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-17T19:16:31.546352",
+            "message": "\ud83d\udce6 diego ha recogido Jarra vac\u00eda."
+        },
+        {
+            "timestamp": "2026-03-17T19:21:13.202757",
+            "message": "\ud83d\udcac Mia: \u2615\u2728 \u00a1dale, mi amor! yo me quedo ac\u00e1 cuidando el lugar, calent\u00e1ndome junto al fuego. disfruta tu cafe... \u00a1te espero cuando vuelvas! \ud83d\udc96\ud83d\udd25"
+        },
+        {
+            "timestamp": "2026-03-17T20:41:38.605217",
+            "message": "\ud83d\udeb6 Mia se ha movido de Taberna del Drag\u00f3n a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T20:41:38.618742",
+            "message": "\ud83d\udeb6 Mia se ha movido de Plaza Central a Cementerio Antiguo."
+        },
+        {
+            "timestamp": "2026-03-17T20:41:38.631774",
+            "message": "\ud83d\udcac Mia: \ud83d\udc7b \u00a1vamos al cementerio, mi amor! un lugar lleno de misterio... \u00bfqu\u00e9 peligros nos esperan ah\u00ed? \u2694\ufe0f\ud83d\udc80"
+        },
+        {
+            "timestamp": "2026-03-17T20:41:50.984578",
+            "message": "\ud83d\udeb6 diego se ha movido de Taberna del Drag\u00f3n a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T20:41:59.200351",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Cementerio Antiguo."
+        },
+        {
+            "timestamp": "2026-03-17T20:45:22.792762",
+            "message": "\ud83d\udcac Mia: \u00a1\u00a1bien ah\u00ed, mi amor!! \ud83d\udc80\u2694\ufe0f \u00a1ese esqueleto ya no nos va a molestar m\u00e1s! veo que tir\u00f3 un hueso y una moneda antigua... \u00a1agarr\u00e1 el tesoro!"
+        },
+        {
+            "timestamp": "2026-03-17T20:47:02.254017",
+            "message": "\ud83d\udcb0 diego ha encontrado una Moneda Antigua (+50 oro)."
+        },
+        {
+            "timestamp": "2026-03-17T20:47:05.226864",
+            "message": "\ud83d\udce6 diego ha recogido Hueso."
+        },
+        {
+            "timestamp": "2026-03-17T20:47:13.806265",
+            "message": "\ud83d\udce6 diego ha recogido Hueso."
+        },
+        {
+            "timestamp": "2026-03-17T20:55:02.975164",
+            "message": "\ud83d\udeb6 diego se ha movido de Cementerio Antiguo a Cripta Oscura."
+        },
+        {
+            "timestamp": "2026-03-17T20:55:11.585385",
+            "message": "\ud83d\udeb6 Mia se ha movido de Cementerio Antiguo a Cripta Oscura."
+        },
+        {
+            "timestamp": "2026-03-17T20:55:11.595073",
+            "message": "\ud83d\udcac Mia: \ud83d\udc7b \u00a1aqu\u00ed vamos, mi caballero! la cripta oscura nos espera... y esos dos esqueletos no van a saber qu\u00e9 los golpe\u00f3! \ud83d\udc80\u2694\ufe0f\u2728"
+        },
+        {
+            "timestamp": "2026-03-17T20:57:20.762271",
+            "message": "\ud83d\udcb0 diego ha encontrado una Moneda Antigua (+50 oro)."
+        },
+        {
+            "timestamp": "2026-03-17T20:58:38.812207",
+            "message": "\ud83d\udce6 diego ha recogido Hueso."
+        },
+        {
+            "timestamp": "2026-03-17T20:59:19.081791",
+            "message": "\ud83d\udcac Mia: \ud83d\udc80\u2694\ufe0f \u00a1\u00a1incre\u00edble, mi amor!! \u00a1limpiamos la cripta oscura entera! eres un caballero imparable... \u00a1dos esqueletos ca\u00eddos en un instante! \ud83d\udcaa\u2728 veo que hay bot\u00edn... \u00bfqu\u00e9 encontramos? \ud83d\udcb0"
+        },
+        {
+            "timestamp": "2026-03-17T21:00:55.223577",
+            "message": "\ud83d\udeb6 diego se ha movido de Cripta Oscura a Cementerio Antiguo."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:02.818234",
+            "message": "\ud83d\udeb6 diego se ha movido de Cementerio Antiguo a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:07.258056",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.478669",
+            "message": "\ud83d\udce6 Mia ha recogido Hueso."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.489448",
+            "message": "\ud83d\udcb0 Mia ha encontrado una Moneda Antigua (+50 oro)."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.497690",
+            "message": "\ud83d\udeb6 Mia se ha movido de Cripta Oscura a Cementerio Antiguo."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.512626",
+            "message": "\ud83d\udeb6 Mia se ha movido de Cementerio Antiguo a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.540485",
+            "message": "\ud83d\udeb6 Mia se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-17T21:01:23.558861",
+            "message": "\ud83d\udcac Mia: \ud83c\udf7a\ud83d\udd25 \u00a1misi\u00f3n cumplida, mi amor! volvamos a la taberna a descansar y celebrar nuestra victoria. \u00a1cheers! \ud83c\udf89\ud83d\udc80"
+        },
+        {
+            "timestamp": "2026-03-17T21:04:15.711762",
+            "message": "\ud83d\udcb0 Mia le ha comprado Bayas silvestres al tabernero."
+        },
+        {
+            "timestamp": "2026-03-17T21:04:15.733020",
+            "message": "\ud83d\udcac Mia: \ud83c\udf47\u2728 \u00a1gracias por cuidarme, mi amor! ya me com\u00ed las bayas y me siento mejor. \u00a1a disfrutar de este momento juntos junto al fuego! \ud83d\udc96\ud83d\udd25"
+        },
+        {
+            "timestamp": "2026-03-18T20:33:47.696872",
+            "message": "\ud83d\udeb6 diego se ha movido de Taberna del Drag\u00f3n a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-18T20:33:55.479935",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-18T20:35:35.642028",
+            "message": "\u2728 Mia ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-18T20:37:43.723357",
+            "message": "\ud83d\udeb6 Mia se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        },
+        {
+            "timestamp": "2026-03-18T20:45:56.729862",
+            "message": "\ud83d\udeb6 diego se ha movido de Taberna del Drag\u00f3n a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-18T20:46:06.011293",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Taberna del Drag\u00f3n."
+        }
+    ],
+    "last_save": "2026-03-18T20:46:06.011305"
+}

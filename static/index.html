@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MudCraft 🎮</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #eee; min-height: 100vh; display: flex; flex-direction: column; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto 1fr auto; gap: 20px; min-height: 100vh; }
+.header { grid-column: 1 / -1; text-align: center; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+.header h1 { font-size: 2.5em; margin-bottom: 10px; }
+.join-screen { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.join-screen input { padding: 15px 30px; font-size: 1.2em; border: none; border-radius: 10px; background: #2a2a4a; color: #fff; width: 300px; text-align: center; }
+.join-screen button { padding: 15px 40px; font-size: 1.2em; background: #e94560; color: white; border: none; border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+.join-screen button:hover { background: #ff6b6b; transform: scale(1.05); }
+.game-area { display: none; flex-direction: column; gap: 20px; }
+.location-panel { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; }
+.location-name { font-size: 1.5em; color: #4ecca3; margin-bottom: 10px; }
+.location-desc { line-height: 1.6; color: #bbb; margin-bottom: 15px; }
+.exits { display: flex; gap: 10px; flex-wrap: wrap; }
+.exit-btn { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s; }
+.exit-btn:hover { background: #2980b9; transform: translateY(-2px); }
+.items-panel { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 15px; margin-top: 15px; }
+.panel-title { color: #f39c12; margin-bottom: 10px; }
+.item-list, .enemy-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.item-btn, .enemy-btn { padding: 8px 15px; background: #27ae60; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9em; }
+.enemy-btn { background: #c0392b; }
+.enemy-btn:hover { background: #e74c3c; }
+.sidebar { display: flex; flex-direction: column; gap: 15px; }
+.status-panel { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; }
+.status-bar { margin: 10px 0; }
+.status-label { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.status-fill { height: 20px; border-radius: 10px; background: #333; overflow: hidden; }
+.status-fill-inner { height: 100%; transition: width 0.3s; }
+.hp-bar { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+.hunger-bar { background: linear-gradient(90deg, #f39c12, #e67e22); }
+.thirst-bar { background: linear-gradient(90deg, #3498db, #2980b9); }
+.inventory-panel { background: rgba(255,255,255,0.1); border-radius: 15px; padding: 20px; flex: 1; overflow-y: auto; }
+.inventory-item { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: rgba(255,255,255,0.05); border-radius: 8px; margin-bottom: 8px; }
+.inventory-item button { padding: 5px 10px; font-size: 0.8em; margin-left: 5px; }
+.chat-panel { background: rgba(0,0,0,0.3); border-radius: 15px; padding: 15px; height: 200px; overflow-y: auto; }
+.chat-message { padding: 8px; margin-bottom: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); }
+.chat-message .time { color: #666; font-size: 0.8em; }
+.input-area { grid-column: 1 / -1; display: flex; gap: 10px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; }
+.input-area input { flex: 1; padding: 15px; font-size: 1em; border: none; border-radius: 8px; background: #2a2a4a; color: #fff; }
+.input-area button { padding: 15px 30px; background: #e94560; color: white; border: none; border-radius: 8px; cursor: pointer; }
+.notification { position: fixed; top: 20px; right: 20px; padding: 15px 25px; border-radius: 10px; background: #27ae60; color: white; animation: slideIn 0.3s, fadeOut 0.5s 2.5s forwards; z-index: 1000; }
+.notification.error { background: #e74c3c; }
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🎮 MudCraft</h1>
+<p>Un MUD conversacional donde IA y humanos juegan juntos</p>
+</div>
+
+<div class="join-screen" id="joinScreen">
+<h2>Ingresa tu nombre de aventurero</h2>
+<input type="text" id="playerName" placeholder="Tu nombre..." maxlength="20">
+<button onclick="joinGame()">¡Comenzar Aventura!</button>
+<div style="margin-top: 20px; color: #888; font-size: 0.9em;">
+<p>¿Ya tienes un personaje guardado?</p>
+<input type="text" id="existingPlayerId" placeholder="Pega tu ID de jugador..." style="width: 280px; font-size: 0.9em;">
+<button onclick="reconnectPlayer()" style="margin-top: 10px; padding: 10px 20px; font-size: 0.9em; background: #27ae60;">Reconectar</button>
+</div>
+</div>
+
+<div class="game-area" id="gameArea">
+<div class="location-panel">
+<div class="location-name" id="locationName">Cargando...</div>
+<div class="location-desc" id="locationDesc">...</div>
+<div class="exits" id="exits"></div>
+<div class="items-panel" id="itemsPanel" style="display: none;">
+<div class="panel-title">📦 Items aquí:</div>
+<div class="item-list" id="itemList"></div>
+</div>
+<div class="items-panel" id="enemiesPanel" style="display: none;">
+<div class="panel-title">⚔️ Enemigos:</div>
+<div class="enemy-list" id="enemyList"></div>
+</div>
+</div>
+
+<div class="sidebar">
+<div class="status-panel">
+<h3>📊 Estado</h3>
+<div class="status-bar">
+<div class="status-label"><span>❤️ HP</span><span id="hpText">100/100</span></div>
+<div class="status-fill"><div class="status-fill-inner hp-bar" id="hpBar" style="width: 100%"></div></div>
+</div>
+<div class="status-bar">
+<div class="status-label"><span>🍖 Hambre</span><span id="hungerText">100/100</span></div>
+<div class="status-fill"><div class="status-fill-inner hunger-bar" id="hungerBar" style="width: 100%"></div></div>
+</div>
+<div class="status-bar">
+<div class="status-label"><span>💧 Sed</span><span id="thirstText">100/100</span></div>
+<div class="status-fill"><div class="status-fill-inner thirst-bar" id="thirstBar" style="width: 100%"></div></div>
+</div>
+<div style="margin-top: 15px;"><span>💰 Oro: <span id="gold">0</span></span></div>
+</div>
+
+<div class="inventory-panel">
+<h3>🎒 Inventario</h3>
+<div id="inventory"><p style="color: #666;">Vacío</p></div>
+</div>
+
+<div class="chat-panel" id="chatPanel">
+<div class="chat-message"><div class="time">Sistema</div><div>Bienvenido a MudCraft...</div></div>
+</div>
+</div>
+</div>
+
+<div class="input-area" id="inputArea" style="display: none;">
+<input type="text" id="commandInput" placeholder="Escribe un comando (help para ayuda)..." onkeypress="if(event.key==='Enter')sendCommand()">
+<button onclick="sendCommand()">Enviar</button>
+</div>
+</div>
+
+<script>
+const API_URL = 'http://localhost:5001';
+let playerId = null;
+let playerName = null;
+let messageIndex = 0;
+
+async function joinGame() {
+const nameInput = document.getElementById('playerName');
+playerName = nameInput.value.trim() || 'Aventurero';
+try {
+const response = await fetch(`${API_URL}/join`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ name: playerName })
+});
+const data = await response.json();
+if (response.ok) {
+playerId = data.player_id;
+showNotification(`¡Bienvenido, ${playerName}!`, 'success');
+document.getElementById('joinScreen').style.display = 'none';
+document.getElementById('gameArea').style.display = 'flex';
+document.getElementById('inputArea').style.display = 'flex';
+updateUI(data);
+startMessagePolling();
+} else {
+showNotification(data.error || 'Error al unirse', 'error');
+}
+} catch (e) {
+showNotification('No se puede conectar al servidor', 'error');
+}
+}
+
+async function reconnectPlayer() {
+const existingId = document.getElementById('existingPlayerId').value.trim();
+if (!existingId) {
+showNotification('Por favor ingresa tu ID de jugador', 'error');
+return;
+}
+try {
+const response = await fetch(`${API_URL}/debug/players`);
+const data = await response.json();
+if (data.players && data.players[existingId]) {
+playerId = existingId;
+playerName = data.players[existingId].name;
+showNotification(`¡Reconectado como ${playerName}!`, 'success');
+document.getElementById('joinScreen').style.display = 'none';
+document.getElementById('gameArea').style.display = 'flex';
+document.getElementById('inputArea').style.display = 'flex';
+const lookResponse = await fetch(`${API_URL}/action`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ player_id: playerId, action: 'look' })
+});
+const lookData = await lookResponse.json();
+updateUI(lookData);
+startMessagePolling();
+} else {
+showNotification('ID de jugador no encontrado', 'error');
+}
+} catch (e) {
+showNotification('Error al reconectar', 'error');
+}
+}
+
+async function sendCommand() {
+const input = document.getElementById('commandInput');
+const command = input.value.trim();
+if (!command || !playerId) return;
+input.value = '';
+try {
+const response = await fetch(`${API_URL}/action`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ player_id: playerId, action: command })
+});
+const data = await response.json();
+if (response.ok) {
+updateUI(data);
+if (data.message) addChatMessage('Sistema', data.message);
+if (data.commands) {
+let helpText = '📚 Comandos disponibles:\n';
+for (const [cmd, desc] of Object.entries(data.commands)) {
+helpText += `• ${cmd}: ${desc}\n`;
+}
+addChatMessage('Ayuda', helpText);
+}
+} else {
+showNotification(data.error || 'Error', 'error');
+}
+} catch (e) {
+showNotification('Error de conexión', 'error');
+}
+}
+
+function updateUI(data) {
+if (data.location_name) document.getElementById('locationName').textContent = data.location_name;
+if (data.description) document.getElementById('locationDesc').textContent = data.description;
+if (data.exits) {
+const exitsDiv = document.getElementById('exits');
+exitsDiv.innerHTML = '';
+data.exits.forEach(exit => {
+const btn = document.createElement('button');
+btn.className = 'exit-btn';
+btn.textContent = `➡️ ${exit}`;
+btn.onclick = () => sendAction(`go ${exit}`);
+exitsDiv.appendChild(btn);
+});
+}
+if (data.items !== undefined) {
+const panel = document.getElementById('itemsPanel');
+const list = document.getElementById('itemList');
+if (data.items && data.items.length > 0) {
+panel.style.display = 'block';
+list.innerHTML = '';
+data.items.forEach(item => {
+const btn = document.createElement('button');
+btn.className = 'item-btn';
+btn.textContent = `📦 ${item}`;
+btn.onclick = () => sendAction(`take ${item}`);
+list.appendChild(btn);
+});
+} else {
+panel.style.display = 'none';
+}
+}
+if (data.enemies !== undefined) {
+const panel = document.getElementById('enemiesPanel');
+const list = document.getElementById('enemyList');
+if (data.enemies && data.enemies.length > 0) {
+panel.style.display = 'block';
+list.innerHTML = data.enemies;
+} else {
+panel.style.display = 'none';
+}
+}
+if (data.status) {
+const s = data.status;
+document.getElementById('hpText').textContent = `${s.hp}/${s.max_hp || 100}`;
+document.getElementById('hpBar').style.width = `${(s.hp / (s.max_hp || 100)) * 100}%`;
+document.getElementById('hungerText').textContent = `${s.hunger}/100`;
+document.getElementById('hungerBar').style.width = `${s.hunger}%`;
+document.getElementById('thirstText').textContent = `${s.thirst}/100`;
+document.getElementById('thirstBar').style.width = `${s.thirst}%`;
+document.getElementById('gold').textContent = s.gold || 0;
+}
+if (data.inventory) {
+const invDiv = document.getElementById('inventory');
+if (data.inventory.length > 0) {
+invDiv.innerHTML = '';
+data.inventory.forEach(item => {
+const itemDiv = document.createElement('div');
+itemDiv.className = 'inventory-item';
+itemDiv.innerHTML = `<span>${item}</span><div><button onclick="sendAction('use ${item}')">Usar</button><button onclick="sendAction('drop ${item}')">Tirar</button></div>`;
+invDiv.appendChild(itemDiv);
+});
+} else {
+invDiv.innerHTML = '<p style="color: #666;">Vacío</p>';
+}
+}
+// Mostrar respuestas de NPCs conversacionales
+if (data.npc && data.response) {
+addChatMessage(`🎭 ${data.npc}`, data.response);
+}
+}
+
+async function sendAction(action) {
+const response = await fetch(`${API_URL}/action`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ player_id: playerId, action })
+});
+const data = await response.json();
+updateUI(data);
+if (data.message) addChatMessage('Sistema', data.message);
+}
+
+function addChatMessage(sender, message) {
+const chat = document.getElementById('chatPanel');
+const msg = document.createElement('div');
+msg.className = 'chat-message';
+msg.innerHTML = `<div class="time">${sender}</div><div>${message}</div>`;
+chat.appendChild(msg);
+chat.scrollTop = chat.scrollHeight;
+}
+
+function showNotification(text, type = 'success') {
+const notif = document.createElement('div');
+notif.className = `notification ${type}`;
+notif.textContent = text;
+document.body.appendChild(notif);
+setTimeout(() => notif.remove(), 3000);
+}
+
+async function startMessagePolling() {
+setInterval(async () => {
+if (!playerId) return;
+try {
+const response = await fetch(`${API_URL}/messages?player_id=${playerId}&since=${messageIndex}`);
+const data = await response.json();
+if (data.messages && data.messages.length > 0) {
+data.messages.forEach(m => addChatMessage('Global', m.message));
+messageIndex = data.current_index;
+}
+} catch (e) {}
+}, 2000);
+}
+
+document.getElementById('playerName').addEventListener('keypress', (e) => {
+if (e.key === 'Enter') joinGame();
+});
+</script>
+</body>
+</html>

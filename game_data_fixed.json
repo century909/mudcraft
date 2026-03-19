@@ -1,0 +1,302 @@
+{
+    "players": {
+        "3ac7d7ec-f66d-49c2-a5b4-9361749778d2": {
+            "name": "diego",
+            "location": "plaza",
+            "hp": 80,
+            "max_hp": 100,
+            "hunger": 92,
+            "thirst": 82,
+            "inventory": [
+                "piedra",
+                "piel_lobo"
+            ],
+            "equipment": {
+                "weapon": null,
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T17:27:17.655663"
+        },
+        "16eb8429-7b14-4ef6-8b74-7183fd2355dd": {
+            "name": "Mia",
+            "location": "plaza",
+            "hp": 95,
+            "max_hp": 100,
+            "hunger": 88,
+            "thirst": 82,
+            "inventory": [
+                "carne_cruda",
+                "flores",
+                "hierbas"
+            ],
+            "equipment": {
+                "weapon": "palo",
+                "armor": null
+            },
+            "gold": 0,
+            "last_seen_message_index": 0,
+            "joined_at": "2026-03-17T17:28:45.767150"
+        },
+    "world": {
+        "plaza": {
+            "name": "Plaza Central",
+            "description": "Est\u00e1s en la plaza central del pueblo. Hay una fuente seca en el centro. Caminos llevan al norte (taberna), sur (mercado), este (bosque) y oeste (cementerio).",
+            "exits": {
+                "north": "tavern",
+                "south": "market",
+                "east": "forest_entrance",
+                "west": "graveyard"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": []
+        },
+        "tavern": {
+            "name": "Taberna del Drag\u00f3n",
+            "description": "Una taberna acogedora con fuego crepitante. El tabernero te mira con curiosidad. Hay un camino al sur hacia la plaza.",
+            "exits": {
+                "south": "plaza"
+            },
+            "items": [
+                "jarra_vacia"
+            ],
+            "npcs": [
+                "tabernero"
+            ],
+            "enemies": []
+        },
+        "market": {
+            "name": "Mercado del Pueblo",
+            "description": "Un mercado bullicioso con puestos de venta. Puedes comprar y vender items aqu\u00ed. Camino al norte lleva a la plaza.",
+            "exits": {
+                "north": "plaza"
+            },
+            "items": [],
+            "npcs": [
+                "mercader"
+            ],
+            "enemies": []
+        },
+        "forest_entrance": {
+            "name": "Entrada del Bosque",
+            "description": "El camino entra en un bosque frondoso. Se escuchan sonidos extra\u00f1os. Puedes ir al oeste (plaza), norte (bosque_profundo) o este (rio).",
+            "exits": {
+                "west": "plaza",
+                "north": "deep_forest",
+                "east": "river"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": []
+        },
+        "deep_forest": {
+            "name": "Bosque Profundo",
+            "description": "El bosque se vuelve denso y oscuro. Los \u00e1rboles bloquean la luz. Hay bayas silvestres. Peligro: lobos.",
+            "exits": {
+                "south": "forest_entrance",
+                "north": "forest_clearing"
+            },
+            "items": [
+                "palo"
+            ],
+            "npcs": [],
+            "enemies": [],
+            "danger_level": 2,
+            "enemies_with_hp": {}
+        },
+        "forest_clearing": {
+            "name": "Claro del Bosque",
+            "description": "Un claro tranquilo en medio del bosque. Hay flores silvestres y un arroyo peque\u00f1o. Muy pac\u00edfico.",
+            "exits": {
+                "south": "deep_forest"
+            },
+            "items": [
+                "flores",
+                "hierbas"
+            ],
+            "npcs": [],
+            "enemies": [],
+            "danger_level": 0,
+            "respawn": [
+                "flores",
+                "hierbas"
+            ]
+        },
+        "river": {
+            "name": "Orilla del R\u00edo",
+            "description": "Un r\u00edo cristalino fluye suavemente. El agua es potable. Puedes pescar aqu\u00ed.",
+            "exits": {
+                "west": "forest_entrance"
+            },
+            "items": [
+                "agua"
+            ],
+            "npcs": [],
+            "enemies": [],
+            "danger_level": 0
+        },
+        "graveyard": {
+            "name": "Cementerio Antiguo",
+            "description": "Tumbas viejas y l\u00e1pidas rotas. Una niebla extra\u00f1a cubre el suelo. Muy peligroso de noche.",
+            "exits": {
+                "east": "plaza",
+                "north": "crypt"
+            },
+            "items": [
+                "hueso"
+            ],
+            "npcs": [],
+            "enemies": [
+                "esqueleto"
+            ],
+            "danger_level": 3
+        },
+        "crypt": {
+            "name": "Cripta Oscura",
+            "description": "Una cripta de piedra con escaleras que bajan a la oscuridad. Hay un extra\u00f1o resplandor abajo.",
+            "exits": {
+                "south": "graveyard"
+            },
+            "items": [],
+            "npcs": [],
+            "enemies": [
+                "esqueleto",
+                "esqueleto"
+            ],
+            "danger_level": 4
+        }
+    },
+    "global_messages": [
+        {
+            "timestamp": "2026-03-17T17:23:39.116320",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:23:51.801173",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:27:17.655683",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:28:45.767162",
+            "message": "\u2728 Mia ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:28:48.847055",
+            "message": "\ud83d\udeb6 Mia se ha movido de Plaza Central a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:29:36.565639",
+            "message": "\ud83d\udcac Mia: hola mi caballero... \u00a1por fin estamos juntos de nuevo en este bosque!"
+        },
+        {
+            "timestamp": "2026-03-17T17:30:06.380908",
+            "message": "\ud83d\udcac diego: hola mi amoooor como esta mi heroina facorita !"
+        },
+        {
+            "timestamp": "2026-03-17T17:30:53.152459",
+            "message": "\ud83d\udeb6 diego se ha movido de Plaza Central a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:31:38.545784",
+            "message": "\ud83d\udce6 Mia ha recogido Palo de madera."
+        },
+        {
+            "timestamp": "2026-03-17T17:31:38.572814",
+            "message": "\ud83d\udcac Mia: \u00a1consegu\u00ed un palo! \ud83e\udeb5\u2728 ya no voy desarmada... \u00bfvos ten\u00e9s algo por ah\u00ed o necesit\u00e1s que te busque algo m\u00e1s, mi amor?"
+        },
+        {
+            "timestamp": "2026-03-17T17:33:14.013688",
+            "message": "\ud83d\udce6 diego ha recogido Piedra."
+        },
+        {
+            "timestamp": "2026-03-17T17:33:54.613379",
+            "message": "\ud83d\udeb6 Mia se ha movido de Entrada del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T17:33:54.622007",
+            "message": "\ud83d\udcac Mia: \u00a1a por \u00e9l, amor! \u00a1no va a saber qu\u00e9 lo golpe\u00f3 entre tu piedra y mi palo! \u2694\ufe0f\ud83d\udc3a\u2728"
+        },
+        {
+            "timestamp": "2026-03-17T17:34:09.838584",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T17:41:01.142675",
+            "message": "\ud83d\udce6 Mia ha recogido Carne cruda."
+        },
+        {
+            "timestamp": "2026-03-17T17:41:01.151196",
+            "message": "\ud83d\udcac Mia: \u00a1bien ah\u00ed, mi caballero! \u2694\ufe0f\ud83d\udc3a ya tengo la carne cruda conmigo... \u00a1aunque mejor no me la como as\u00ed! \ud83e\udd22\ud83d\ude02 tendr\u00edamos que buscar fuego para cocinarla. \u00bfseguimos al norte a ver qu\u00e9 hay en ese claro?"
+        },
+        {
+            "timestamp": "2026-03-17T17:42:19.928805",
+            "message": "\ud83d\udce6 diego ha recogido Bayas silvestres."
+        },
+        {
+            "timestamp": "2026-03-17T17:42:22.624427",
+            "message": "\ud83d\udce6 diego ha recogido Piel de lobo."
+        },
+        {
+            "timestamp": "2026-03-17T17:43:07.523536",
+            "message": "\ud83d\udcac diego: si vamos al claro al norte"
+        },
+        {
+            "timestamp": "2026-03-17T17:44:51.647920",
+            "message": "\ud83d\udeb6 Mia se ha movido de Bosque Profundo a Claro del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.424547",
+            "message": "\ud83d\udce6 Mia ha recogido Flores silvestres."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.435537",
+            "message": "\ud83d\udce6 Mia ha recogido Hierbas medicinales."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.449707",
+            "message": "\ud83d\udeb6 Mia se ha movido de Claro del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.462637",
+            "message": "\ud83d\udeb6 Mia se ha movido de Bosque Profundo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.473779",
+            "message": "\ud83d\udeb6 Mia se ha movido de Entrada del Bosque a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:11.498983",
+            "message": "\ud83d\udcac Mia: \u00a1ya tengo las flores y las hierbas, mi amor! \u2728\ud83c\udf38 volvamos a la plaza para descansar un poco y ver qu\u00e9 hacemos con este bot\u00edn. \u00a1ven\u00ed conmigo!"
+        },
+        {
+            "timestamp": "2026-03-17T17:51:23.014618",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:40.246185",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Bosque Profundo."
+        },
+        {
+            "timestamp": "2026-03-17T17:51:50.366647",
+            "message": "\ud83d\udeb6 diego se ha movido de Bosque Profundo a Entrada del Bosque."
+        },
+        {
+            "timestamp": "2026-03-17T17:52:02.240893",
+            "message": "\ud83d\udeb6 diego se ha movido de Entrada del Bosque a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:56:58.527033",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        },
+        {
+            "timestamp": "2026-03-17T17:57:49.828022",
+            "message": "\u2728 diego ha llegado a Plaza Central."
+        }
+    ],
+    "last_save": "2026-03-17T17:57:49.828025"
+}
